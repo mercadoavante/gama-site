@@ -19,7 +19,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="styles.css">
   <script src="vendor/gsap.min.js" defer></script>
@@ -266,6 +266,58 @@
       </div>
     </section>
 
+    <!-- Movimento em campo — vídeos full bleed dirigidos pelo scroll -->
+    <section class="cinema-reel dark" aria-labelledby="cinema-title">
+      <header class="cinema-intro wrap">
+        <p class="kicker">Movimento em campo</p>
+        <div class="cinema-intro__grid">
+          <h2 id="cinema-title">você rola<span class="lime-dot">.</span><br>o filme responde<span class="lime-dot">.</span></h2>
+          <p>O scroll vira direção. Três planos curtos mostram como uma ideia ganha voz, passa pela edição e encontra o público.</p>
+        </div>
+      </header>
+
+      <div class="cinema-stack">
+        <article class="cinema-shot" data-scroll-video data-seek-start="0" data-seek-end="5.05">
+          <video muted playsinline preload="auto" poster="assets/scroll-apresentacao-poster.jpg" aria-label="Apresentadora performando para uma campanha comercial em um shopping">
+            <source src="assets/scroll-apresentacao.mp4" type="video/mp4">
+          </video>
+          <div class="cinema-shot__shade" aria-hidden="true"></div>
+          <div class="cinema-shot__copy wrap">
+            <p><span>01 / 03</span> Presença que ocupa a tela</p>
+            <h3>energia<br>vira mensagem.</h3>
+          </div>
+          <div class="cinema-shot__status" aria-hidden="true"><span></span> role para dirigir</div>
+          <div class="cinema-shot__progress" aria-hidden="true"></div>
+        </article>
+
+        <article class="cinema-shot" data-scroll-video data-seek-start="0" data-seek-end="4.65">
+          <video muted playsinline preload="auto" poster="assets/scroll-edicao-poster.jpg" aria-label="Editor trabalhando na pós-produção de um vídeo em um notebook">
+            <source src="assets/scroll-edicao.mp4" type="video/mp4">
+          </video>
+          <div class="cinema-shot__shade" aria-hidden="true"></div>
+          <div class="cinema-shot__copy wrap">
+            <p><span>02 / 03</span> Cada corte escolhe o que fica</p>
+            <h3>ritmo<br>vira memória.</h3>
+          </div>
+          <div class="cinema-shot__status" aria-hidden="true"><span></span> role para dirigir</div>
+          <div class="cinema-shot__progress" aria-hidden="true"></div>
+        </article>
+
+        <article class="cinema-shot" data-scroll-video data-seek-start="0" data-seek-end="5.05">
+          <video muted playsinline preload="auto" poster="assets/scroll-evento-poster.jpg" aria-label="Vista aérea de um evento de cultura pop com público circulando entre os espaços">
+            <source src="assets/scroll-evento.mp4" type="video/mp4">
+          </video>
+          <div class="cinema-shot__shade" aria-hidden="true"></div>
+          <div class="cinema-shot__copy wrap">
+            <p><span>03 / 03</span> Conteúdo encontra gente</p>
+            <h3>alcance<br>vira experiência.</h3>
+          </div>
+          <div class="cinema-shot__status" aria-hidden="true"><span></span> role para dirigir</div>
+          <div class="cinema-shot__progress" aria-hidden="true"></div>
+        </article>
+      </div>
+    </section>
+
     <!-- 04 — Portfólio -->
     <section id="portfolio" class="section dark portfolio">
       <div class="wrap">
@@ -273,7 +325,7 @@
         <div class="section-head reveal">
           <h2>menos palavras.<br>mais movimento<span class="lime-dot">.</span></h2>
           <p>
-            Conheça nosso olhar criativo em diferentes projetos. Publicamos aqui apenas vídeos reais autorizados — sem projetos fictícios ou banco genérico.
+            Conheça nosso olhar criativo em diferentes projetos, estudos visuais e formatos pensados para marcas em movimento.
           </p>
         </div>
 
@@ -445,9 +497,9 @@
     <section class="manifesto-band" style="--image:url('assets/14-flatlay-verde-gama.webp')">
       <div class="manifesto-band__bg" aria-hidden="true"></div>
       <div class="manifesto-band__copy wrap reveal">
-        <span class="manifesto-band__tag">06 — Manifesto</span>
-        <h2>criamos para conectar.<br>produzimos para <em>destacar</em><span class="lime-dot">.</span></h2>
-        <p>Cada imagem tem uma intenção. Cada movimento conta uma história. Cada conteúdo é uma oportunidade de aproximar sua marca das pessoas certas.</p>
+        <span class="manifesto-band__tag">Manifesto do movimento</span>
+        <h2>se está parado, passa.<br>se está em <em>movimento</em>, prende<span class="lime-dot">.</span></h2>
+        <p>Movimento interrompe o automático. Faz o olhar parar, desperta curiosidade e transforma segundos em atenção. Por isso, a GAMA cria imagens que respiram, palavras que se movem e histórias que continuam na cabeça depois que a tela muda.</p>
       </div>
     </section>
 

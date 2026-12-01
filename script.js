@@ -7,6 +7,64 @@ const navToggle = document.querySelector(".nav-toggle");
 const mobileMenu = document.querySelector("#mobile-menu");
 
 /* ==========================================================================
+   Kinetic Typography Preparation
+   ========================================================================== */
+
+const kineticHeadings = Array.from(
+  document.querySelectorAll(".hero h1, .section h2, .manifesto-band h2, .cinema-intro h2"),
+);
+
+const splitHeadingIntoGlyphs = (heading) => {
+  const readableClone = heading.cloneNode(true);
+  readableClone.querySelectorAll("br").forEach((lineBreak) => lineBreak.replaceWith(" "));
+  const accessibleLabel = (heading.getAttribute("aria-label") || readableClone.textContent || "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (accessibleLabel) heading.setAttribute("aria-label", accessibleLabel);
+  heading.classList.add("kinetic-text");
+
+  const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (!node.textContent || !/\S/.test(node.textContent)) continue;
+    if (node.parentElement?.closest(".lime-dot, .white-dot")) continue;
+    textNodes.push(node);
+  }
+
+  textNodes.forEach((node) => {
+    const fragment = document.createDocumentFragment();
+    Array.from(node.textContent.replace(/\s+/g, " ")).forEach((character) => {
+      const glyph = document.createElement("span");
+      glyph.className = character === " " ? "glyph glyph--space" : "glyph";
+      glyph.setAttribute("aria-hidden", "true");
+      glyph.textContent = character === " " ? "\u00a0" : character;
+      fragment.appendChild(glyph);
+    });
+    node.replaceWith(fragment);
+  });
+};
+
+kineticHeadings.forEach(splitHeadingIntoGlyphs);
+
+/* ==========================================================================
+   Scroll-directed Full-bleed Videos
+   ========================================================================== */
+
+const scrollVideoShots = Array.from(document.querySelectorAll("[data-scroll-video]"));
+const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+scrollVideoShots.forEach((shot) => {
+  const video = shot.querySelector("video");
+  if (!video) return;
+  video.pause();
+  video.muted = true;
+  video.playsInline = true;
+});
+
+/* ==========================================================================
    Mobile Navigation
    ========================================================================== */
 
@@ -189,6 +247,59 @@ if (!window.gsap || !window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.defaults({ duration: 0.78, ease: "power3.out", overwrite: "auto" });
 
+  /* The wheel/touch gesture is the playback head: no autoplay and no long pin. */
+  if (!reduceMotionQuery.matches) {
+    scrollVideoShots.forEach((shot) => {
+      const video = shot.querySelector("video");
+      if (!video) return;
+
+      const proxy = { progress: 0 };
+      let pendingFrame = 0;
+
+      const seekFromProgress = () => {
+        pendingFrame = 0;
+        if (!Number.isFinite(video.duration) || video.readyState < 1) return;
+
+        const requestedStart = Number.parseFloat(shot.dataset.seekStart || "0");
+        const requestedEnd = Number.parseFloat(shot.dataset.seekEnd || String(video.duration));
+        const start = Math.max(0, Math.min(requestedStart, video.duration - 0.05));
+        const end = Math.max(start + 0.05, Math.min(requestedEnd, video.duration - 0.02));
+        const targetTime = start + (end - start) * proxy.progress;
+
+        if (Math.abs(video.currentTime - targetTime) > 0.012) {
+          video.currentTime = targetTime;
+        }
+        shot.style.setProperty("--video-progress", proxy.progress.toFixed(4));
+      };
+
+      const queueSeek = () => {
+        if (!pendingFrame) pendingFrame = window.requestAnimationFrame(seekFromProgress);
+      };
+
+      const initializeVideo = () => {
+        video.pause();
+        queueSeek();
+      };
+
+      if (video.readyState >= 1) initializeVideo();
+      else video.addEventListener("loadedmetadata", initializeVideo, { once: true });
+
+      gsap.to(proxy, {
+        progress: 1,
+        ease: "none",
+        onUpdate: queueSeek,
+        scrollTrigger: {
+          trigger: shot,
+          start: "top 88%",
+          end: "bottom 12%",
+          scrub: 0.32,
+          onToggle: (self) => shot.classList.toggle("is-scrubbing", self.isActive),
+          onRefresh: queueSeek,
+        },
+      });
+    });
+  }
+
   const mm = gsap.matchMedia();
 
   const releaseIntro = () => {
@@ -233,6 +344,11 @@ if (!window.gsap || !window.ScrollTrigger) {
         gsap.set(".site-header", { y: -24, autoAlpha: 0 });
         gsap.set(".eyebrow", { y: 14, autoAlpha: 0 });
         gsap.set(".hero-line > span", { yPercent: 112 });
+        gsap.set(".hero h1 .glyph:not(.glyph--space)", {
+          yPercent: (index) => (index % 3 === 0 ? 24 : -18),
+          rotation: (index) => (index % 2 === 0 ? -7 : 6),
+          scaleY: 0.72,
+        });
         gsap.set([".hero-copy .lead", ".hero-copy .actions"], { y: 26, autoAlpha: 0 });
         gsap.set(".hero-card", { clipPath: "inset(0 0 100% 0)", y: 18 });
         gsap.set(".hero-foot", { autoAlpha: 0 });
@@ -271,6 +387,18 @@ if (!window.gsap || !window.ScrollTrigger) {
             ".hero-line > span",
             { yPercent: 0, duration: 0.88, stagger: 0.09, ease: "power4.out" },
             "-=0.15",
+          )
+          .to(
+            ".hero h1 .glyph:not(.glyph--space)",
+            {
+              yPercent: 0,
+              rotation: 0,
+              scaleY: 1,
+              duration: 0.92,
+              stagger: { amount: 0.5, from: "random" },
+              ease: "back.out(1.7)",
+            },
+            "-=0.82",
           )
           .to(
             [".hero-copy .lead", ".hero-copy .actions"],
@@ -344,6 +472,54 @@ if (!window.gsap || !window.ScrollTrigger) {
         },
       });
 
+      /* Full-bleed video chapters expand into the viewport as playback begins. */
+      gsap.utils.toArray(".cinema-shot").forEach((shot) => {
+        const video = shot.querySelector("video");
+        const copy = shot.querySelector(".cinema-shot__copy");
+
+        gsap.fromTo(
+          shot,
+          { clipPath: desktop ? "inset(5% 3% round 28px)" : "inset(3% 0% round 18px)" },
+          {
+            clipPath: "inset(0% 0% round 0px)",
+            ease: "none",
+            scrollTrigger: {
+              trigger: shot,
+              start: "top 92%",
+              end: "top 38%",
+              scrub: 0.7,
+            },
+          },
+        );
+
+        if (video) {
+          gsap.fromTo(
+            video,
+            { scale: 1.12 },
+            {
+              scale: 1.025,
+              ease: "none",
+              scrollTrigger: {
+                trigger: shot,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.9,
+              },
+            },
+          );
+        }
+
+        if (copy) {
+          gsap.from(copy, {
+            y: desktop ? 88 : 52,
+            autoAlpha: 0,
+            duration: 0.85,
+            ease: "power4.out",
+            scrollTrigger: { trigger: shot, start: "top 62%", once: true },
+          });
+        }
+      });
+
       /* 02 — Apresentação lateral manifesto lines */
       gsap.utils.toArray(".statement-line").forEach((line, index) => {
         gsap.from(line, {
@@ -353,6 +529,34 @@ if (!window.gsap || !window.ScrollTrigger) {
           ease: "power4.out",
           scrollTrigger: { trigger: ".statement", start: "top 78%", once: true },
         });
+      });
+
+      /* Kinetic section titles: letters arrive as independent frames. */
+      kineticHeadings
+        .filter((heading) => !heading.matches(".hero h1"))
+        .forEach((heading) => {
+          const glyphs = heading.querySelectorAll(".glyph:not(.glyph--space)");
+          gsap.from(glyphs, {
+            yPercent: (index) => (index % 2 === 0 ? 105 : -85),
+            rotation: (index) => (index % 3 - 1) * 9,
+            scaleX: (index) => (index % 2 === 0 ? 0.74 : 1.18),
+            autoAlpha: 0,
+            duration: 0.88,
+            stagger: { amount: 0.58, from: "random" },
+            ease: "back.out(1.6)",
+            scrollTrigger: { trigger: heading, start: "top 86%", once: true },
+          });
+        });
+
+      /* The word “movimento” never becomes completely still. */
+      gsap.to(".essence em .glyph:not(.glyph--space)", {
+        yPercent: (index) => (index % 2 === 0 ? -12 : 10),
+        rotation: (index) => (index % 2 === 0 ? -2.5 : 2.5),
+        duration: 0.85,
+        stagger: { each: 0.055, from: "center" },
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
       });
 
       /* Shared section heads & standalone reveals */
@@ -477,6 +681,46 @@ if (!window.gsap || !window.ScrollTrigger) {
 
       /* Desktop Magnetic Buttons with clean AbortController teardown */
       if (desktop && matchMedia("(pointer: fine)").matches) {
+        const heroTitle = document.querySelector(".hero h1");
+        const heroGlyphs = Array.from(
+          heroTitle?.querySelectorAll(".glyph:not(.glyph--space)") || [],
+        );
+
+        heroTitle?.addEventListener(
+          "pointermove",
+          (event) => {
+            const box = heroTitle.getBoundingClientRect();
+            const pointerX = (event.clientX - box.left) / box.width - 0.5;
+            const pointerY = (event.clientY - box.top) / box.height - 0.5;
+            gsap.to(heroGlyphs, {
+              x: (index) => pointerX * ((index % 7) - 3) * 2.2,
+              y: (index) => pointerY * ((index % 5) - 2) * 3.2,
+              rotation: (index) => pointerX * ((index % 3) - 1) * 5,
+              scaleY: (index) => 1 + Math.abs(pointerY) * ((index % 4) * 0.04),
+              duration: 0.38,
+              ease: "power3.out",
+              overwrite: "auto",
+            });
+          },
+          { signal: controller.signal },
+        );
+
+        heroTitle?.addEventListener(
+          "pointerleave",
+          () => {
+            gsap.to(heroGlyphs, {
+              x: 0,
+              y: 0,
+              rotation: 0,
+              scaleY: 1,
+              duration: 0.7,
+              ease: "elastic.out(1, 0.45)",
+              overwrite: "auto",
+            });
+          },
+          { signal: controller.signal },
+        );
+
         document.querySelectorAll(".button, .nav-cta, .button-dark").forEach((element) => {
           const moveX = gsap.quickTo(element, "x", { duration: 0.35, ease: "power3.out" });
           const moveY = gsap.quickTo(element, "y", { duration: 0.35, ease: "power3.out" });
