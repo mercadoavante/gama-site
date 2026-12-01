@@ -36,12 +36,27 @@ const splitHeadingIntoGlyphs = (heading) => {
 
   textNodes.forEach((node) => {
     const fragment = document.createDocumentFragment();
-    Array.from(node.textContent.replace(/\s+/g, " ")).forEach((character) => {
-      const glyph = document.createElement("span");
-      glyph.className = character === " " ? "glyph glyph--space" : "glyph";
-      glyph.setAttribute("aria-hidden", "true");
-      glyph.textContent = character === " " ? "\u00a0" : character;
-      fragment.appendChild(glyph);
+    const parts = node.textContent.replace(/\s+/g, " ").split(/( )/);
+    parts.forEach((part) => {
+      if (!part) return;
+      if (part === " ") {
+        const space = document.createElement("span");
+        space.className = "glyph glyph--space";
+        space.setAttribute("aria-hidden", "true");
+        space.textContent = "\u00a0";
+        fragment.appendChild(space);
+        return;
+      }
+      const wordWrap = document.createElement("span");
+      wordWrap.className = "glyph-word";
+      Array.from(part).forEach((character) => {
+        const glyph = document.createElement("span");
+        glyph.className = "glyph";
+        glyph.setAttribute("aria-hidden", "true");
+        glyph.textContent = character;
+        wordWrap.appendChild(glyph);
+      });
+      fragment.appendChild(wordWrap);
     });
     node.replaceWith(fragment);
   });
@@ -50,18 +65,18 @@ const splitHeadingIntoGlyphs = (heading) => {
 kineticHeadings.forEach(splitHeadingIntoGlyphs);
 
 /* ==========================================================================
-   Scroll-directed Full-bleed Videos
+   Fluid GPU-decoded Full-bleed Videos (Viewport-managed + Scroll Response)
    ========================================================================== */
 
-const scrollVideoShots = Array.from(document.querySelectorAll("[data-scroll-video]"));
-const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const fluidVideoShots = Array.from(document.querySelectorAll("[data-fluid-video]"));
 
-scrollVideoShots.forEach((shot) => {
+fluidVideoShots.forEach((shot) => {
   const video = shot.querySelector("video");
   if (!video) return;
-  video.pause();
   video.muted = true;
+  video.loop = true;
   video.playsInline = true;
+  video.pause();
 });
 
 /* ==========================================================================
@@ -247,59 +262,6 @@ if (!window.gsap || !window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.defaults({ duration: 0.78, ease: "power3.out", overwrite: "auto" });
 
-  /* The wheel/touch gesture is the playback head: no autoplay and no long pin. */
-  if (!reduceMotionQuery.matches) {
-    scrollVideoShots.forEach((shot) => {
-      const video = shot.querySelector("video");
-      if (!video) return;
-
-      const proxy = { progress: 0 };
-      let pendingFrame = 0;
-
-      const seekFromProgress = () => {
-        pendingFrame = 0;
-        if (!Number.isFinite(video.duration) || video.readyState < 1) return;
-
-        const requestedStart = Number.parseFloat(shot.dataset.seekStart || "0");
-        const requestedEnd = Number.parseFloat(shot.dataset.seekEnd || String(video.duration));
-        const start = Math.max(0, Math.min(requestedStart, video.duration - 0.05));
-        const end = Math.max(start + 0.05, Math.min(requestedEnd, video.duration - 0.02));
-        const targetTime = start + (end - start) * proxy.progress;
-
-        if (Math.abs(video.currentTime - targetTime) > 0.012) {
-          video.currentTime = targetTime;
-        }
-        shot.style.setProperty("--video-progress", proxy.progress.toFixed(4));
-      };
-
-      const queueSeek = () => {
-        if (!pendingFrame) pendingFrame = window.requestAnimationFrame(seekFromProgress);
-      };
-
-      const initializeVideo = () => {
-        video.pause();
-        queueSeek();
-      };
-
-      if (video.readyState >= 1) initializeVideo();
-      else video.addEventListener("loadedmetadata", initializeVideo, { once: true });
-
-      gsap.to(proxy, {
-        progress: 1,
-        ease: "none",
-        onUpdate: queueSeek,
-        scrollTrigger: {
-          trigger: shot,
-          start: "top 88%",
-          end: "bottom 12%",
-          scrub: 0.32,
-          onToggle: (self) => shot.classList.toggle("is-scrubbing", self.isActive),
-          onRefresh: queueSeek,
-        },
-      });
-    });
-  }
-
   const mm = gsap.matchMedia();
 
   const releaseIntro = () => {
@@ -317,8 +279,15 @@ if (!window.gsap || !window.ScrollTrigger) {
     (context) => {
       const { desktop, reduceMotion } = context.conditions;
       const controller = new AbortController();
+      const videoCleanupFns = [];
 
       if (reduceMotion) {
+        fluidVideoShots.forEach((shot) => {
+          const video = shot.querySelector("video");
+          shot.classList.remove("is-playing");
+          shot.style.setProperty("--video-progress", "0");
+          video?.pause();
+        });
         gsap.set(
           [
             ".site-header",
@@ -472,14 +441,104 @@ if (!window.gsap || !window.ScrollTrigger) {
         },
       });
 
-      /* Full-bleed video chapters expand into the viewport as playback begins. */
-      gsap.utils.toArray(".cinema-shot").forEach((shot) => {
+      /* Full-bleed video chapters: GPU-decoded continuous playback + smooth scroll response. */
+      fluidVideoShots.forEach((shot) => {
         const video = shot.querySelector("video");
         const copy = shot.querySelector(".cinema-shot__copy");
 
+        if (video) {
+          let progressRaf = 0;
+          const rateProxy = { rate: 1 };
+
+          const updateProgress = () => {
+            progressRaf = 0;
+            if (!shot.classList.contains("is-playing")) return;
+            if (Number.isFinite(video.duration) && video.duration > 0) {
+              const ratio = Math.max(0, Math.min(1, video.currentTime / video.duration));
+              shot.style.setProperty("--video-progress", ratio.toFixed(4));
+            }
+            progressRaf = window.requestAnimationFrame(updateProgress);
+          };
+
+          const startPlayback = () => {
+            video.muted = true;
+            video.loop = true;
+            video.playsInline = true;
+            shot.classList.add("is-playing");
+            const playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === "function") {
+              playPromise.catch(() => {});
+            }
+            if (!progressRaf) progressRaf = window.requestAnimationFrame(updateProgress);
+          };
+
+          const stopPlayback = () => {
+            shot.classList.remove("is-playing");
+            if (progressRaf) {
+              window.cancelAnimationFrame(progressRaf);
+              progressRaf = 0;
+            }
+            gsap.killTweensOf(rateProxy);
+            rateProxy.rate = 1;
+            video.playbackRate = 1;
+            video.pause();
+          };
+
+          ScrollTrigger.create({
+            trigger: shot,
+            start: "top 95%",
+            end: "bottom 5%",
+            onEnter: startPlayback,
+            onEnterBack: startPlayback,
+            onLeave: stopPlayback,
+            onLeaveBack: stopPlayback,
+            onUpdate: (self) => {
+              if (!self.isActive) return;
+              const boost = Math.min(1.65, 1 + Math.abs(self.getVelocity()) / 3000);
+              gsap.to(rateProxy, {
+                rate: boost,
+                duration: 0.18,
+                ease: "power2.out",
+                overwrite: "auto",
+                onUpdate: () => {
+                  video.playbackRate = rateProxy.rate;
+                },
+                onComplete: () => {
+                  gsap.to(rateProxy, {
+                    rate: 1,
+                    duration: 0.45,
+                    ease: "power2.out",
+                    overwrite: "auto",
+                    onUpdate: () => {
+                      video.playbackRate = rateProxy.rate;
+                    },
+                  });
+                },
+              });
+            },
+          });
+
+          videoCleanupFns.push(stopPlayback);
+
+          gsap.fromTo(
+            video,
+            { scale: 1.1 },
+            {
+              scale: 1.02,
+              ease: "none",
+              scrollTrigger: {
+                trigger: shot,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.9,
+              },
+            },
+          );
+        }
+
         gsap.fromTo(
           shot,
-          { clipPath: desktop ? "inset(5% 3% round 28px)" : "inset(3% 0% round 18px)" },
+          { clipPath: desktop ? "inset(4% 2.5% round 24px)" : "inset(3% 0% round 18px)" },
           {
             clipPath: "inset(0% 0% round 0px)",
             ease: "none",
@@ -492,30 +551,13 @@ if (!window.gsap || !window.ScrollTrigger) {
           },
         );
 
-        if (video) {
-          gsap.fromTo(
-            video,
-            { scale: 1.12 },
-            {
-              scale: 1.025,
-              ease: "none",
-              scrollTrigger: {
-                trigger: shot,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 0.9,
-              },
-            },
-          );
-        }
-
         if (copy) {
           gsap.from(copy, {
             y: desktop ? 88 : 52,
             autoAlpha: 0,
             duration: 0.85,
             ease: "power4.out",
-            scrollTrigger: { trigger: shot, start: "top 62%", once: true },
+            scrollTrigger: { trigger: shot, start: "top 68%", once: true },
           });
         }
       });
@@ -746,6 +788,7 @@ if (!window.gsap || !window.ScrollTrigger) {
 
       return () => {
         controller.abort();
+        videoCleanupFns.forEach((cleanup) => cleanup());
       };
     },
   );
