@@ -65,16 +65,15 @@ const splitHeadingIntoGlyphs = (heading) => {
 kineticHeadings.forEach(splitHeadingIntoGlyphs);
 
 /* ==========================================================================
-   Fluid GPU-decoded Full-bleed Videos (Viewport-managed + Scroll Response)
+   Scroll-directed Full-bleed Videos
    ========================================================================== */
 
-const fluidVideoShots = Array.from(document.querySelectorAll("[data-fluid-video]"));
+const scrollVideoShots = Array.from(document.querySelectorAll("[data-scroll-video]"));
 
-fluidVideoShots.forEach((shot) => {
+scrollVideoShots.forEach((shot) => {
   const video = shot.querySelector("video");
   if (!video) return;
   video.muted = true;
-  video.loop = true;
   video.playsInline = true;
   video.pause();
 });
@@ -266,9 +265,9 @@ if (!window.gsap || !window.ScrollTrigger) {
       const videoCleanupFns = [];
 
       if (reduceMotion) {
-        fluidVideoShots.forEach((shot) => {
+        scrollVideoShots.forEach((shot) => {
           const video = shot.querySelector("video");
-          shot.classList.remove("is-playing");
+          shot.classList.remove("is-scrubbing");
           shot.style.setProperty("--video-progress", "0");
           video?.pause();
         });
@@ -424,84 +423,67 @@ if (!window.gsap || !window.ScrollTrigger) {
         },
       });
 
-      /* Full-bleed video chapters: GPU-decoded continuous playback + smooth scroll response. */
-      fluidVideoShots.forEach((shot) => {
+      /* Full-bleed video chapters: the scroll position directs each film frame. */
+      scrollVideoShots.forEach((shot) => {
         const video = shot.querySelector("video");
         const copy = shot.querySelector(".cinema-shot__copy");
 
         if (video) {
-          let progressRaf = 0;
-          const rateProxy = { rate: 1 };
+          const seekProxy = { progress: 0 };
+          const requestedStart = Number.parseFloat(shot.dataset.seekStart ?? "0");
+          const requestedEnd = Number.parseFloat(shot.dataset.seekEnd ?? "5");
+          let seekRaf = 0;
 
-          const updateProgress = () => {
-            progressRaf = 0;
-            if (!shot.classList.contains("is-playing")) return;
-            if (Number.isFinite(video.duration) && video.duration > 0) {
-              const ratio = Math.max(0, Math.min(1, video.currentTime / video.duration));
-              shot.style.setProperty("--video-progress", ratio.toFixed(4));
+          const seekToScroll = () => {
+            seekRaf = 0;
+            if (!Number.isFinite(video.duration) || video.duration <= 0) return;
+
+            const start = Math.max(0, Math.min(requestedStart, video.duration));
+            const end = Math.max(start, Math.min(requestedEnd, video.duration));
+            const progress = Math.max(0, Math.min(1, seekProxy.progress));
+            const targetTime = start + (end - start) * progress;
+
+            if (Math.abs(video.currentTime - targetTime) > 0.015) {
+              video.currentTime = targetTime;
             }
-            progressRaf = window.requestAnimationFrame(updateProgress);
+            shot.style.setProperty("--video-progress", progress.toFixed(4));
           };
 
-          const startPlayback = () => {
+          const queueSeek = () => {
+            if (seekRaf) return;
+            seekRaf = window.requestAnimationFrame(seekToScroll);
+          };
+
+          const prepareVideo = () => {
             video.muted = true;
-            video.loop = true;
             video.playsInline = true;
-            shot.classList.add("is-playing");
-            const playPromise = video.play();
-            if (playPromise && typeof playPromise.catch === "function") {
-              playPromise.catch(() => {});
-            }
-            if (!progressRaf) progressRaf = window.requestAnimationFrame(updateProgress);
-          };
-
-          const stopPlayback = () => {
-            shot.classList.remove("is-playing");
-            if (progressRaf) {
-              window.cancelAnimationFrame(progressRaf);
-              progressRaf = 0;
-            }
-            gsap.killTweensOf(rateProxy);
-            rateProxy.rate = 1;
-            video.playbackRate = 1;
             video.pause();
+            queueSeek();
           };
 
-          ScrollTrigger.create({
-            trigger: shot,
-            start: "top 95%",
-            end: "bottom 5%",
-            onEnter: startPlayback,
-            onEnterBack: startPlayback,
-            onLeave: stopPlayback,
-            onLeaveBack: stopPlayback,
-            onUpdate: (self) => {
-              if (!self.isActive) return;
-              const boost = Math.min(1.65, 1 + Math.abs(self.getVelocity()) / 3000);
-              gsap.to(rateProxy, {
-                rate: boost,
-                duration: 0.18,
-                ease: "power2.out",
-                overwrite: "auto",
-                onUpdate: () => {
-                  video.playbackRate = rateProxy.rate;
-                },
-                onComplete: () => {
-                  gsap.to(rateProxy, {
-                    rate: 1,
-                    duration: 0.45,
-                    ease: "power2.out",
-                    overwrite: "auto",
-                    onUpdate: () => {
-                      video.playbackRate = rateProxy.rate;
-                    },
-                  });
-                },
-              });
+          video.addEventListener("loadedmetadata", prepareVideo);
+          if (video.readyState >= 1) prepareVideo();
+
+          gsap.to(seekProxy, {
+            progress: 1,
+            ease: "none",
+            onUpdate: queueSeek,
+            scrollTrigger: {
+              trigger: shot,
+              start: "top 88%",
+              end: "bottom 12%",
+              scrub: 0.32,
+              onToggle: (self) => shot.classList.toggle("is-scrubbing", self.isActive),
+              onRefresh: queueSeek,
             },
           });
 
-          videoCleanupFns.push(stopPlayback);
+          videoCleanupFns.push(() => {
+            video.removeEventListener("loadedmetadata", prepareVideo);
+            video.pause();
+            shot.classList.remove("is-scrubbing");
+            if (seekRaf) window.cancelAnimationFrame(seekRaf);
+          });
 
           gsap.fromTo(
             video,
