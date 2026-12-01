@@ -602,7 +602,7 @@ summary:focus-visible {
 
 .hero-foot {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   gap: 20px;
   margin: 44px 0 28px;
@@ -917,7 +917,7 @@ figure:hover .media-frame::after {
   --video-progress: 0;
   position: relative;
   width: 100%;
-  height: clamp(500px, 74svh, 800px);
+  height: clamp(360px, 56.25vw, 820px);
   overflow: hidden;
   isolation: isolate;
   background: #050505;
@@ -1295,10 +1295,12 @@ figure:hover .media-frame::after {
    ========================================================================== */
 
 .services-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  gap: clamp(32px, 4.5vw, 72px);
-  align-items: start;
+  display: block;
+  max-width: 1040px;
+}
+
+.services-cta {
+  margin-top: 34px;
 }
 
 .services-list {
@@ -2231,7 +2233,7 @@ html.is-intro body {
   }
 
   .hero-foot {
-    margin: 30px 0 24px;
+    display: none;
   }
 
   .scroll-cue {
@@ -2260,11 +2262,11 @@ html.is-intro body {
   }
 
   .cinema-shot {
-    height: max(460px, 64svh);
+    height: max(260px, 56.25vw);
   }
 
   .cinema-shot__copy h3 {
-    font-size: clamp(42px, 12vw, 72px);
+    font-size: clamp(32px, 10vw, 64px);
   }
 
   .cinema-shot__status {

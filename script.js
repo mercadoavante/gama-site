@@ -141,12 +141,10 @@ if (filterButtons.length && reelCards.length) {
 }
 
 /* ==========================================================================
-   Services Expandable Typographic List + Synced Media Preview
+   Services Expandable Typographic List
    ========================================================================== */
 
 const serviceItems = document.querySelectorAll(".service-item");
-const previewImg = document.querySelector("#service-preview-img");
-const previewCaption = document.querySelector("#service-preview-caption");
 
 if (serviceItems.length) {
   const activateService = (activeItem) => {
@@ -158,20 +156,6 @@ if (serviceItems.length) {
       trigger?.setAttribute("aria-expanded", String(isTarget));
       if (panel) panel.hidden = !isTarget;
     });
-
-    const imageSrc = activeItem.dataset.image;
-    const caption = activeItem.dataset.caption || "";
-    if (previewImg && imageSrc && previewImg.getAttribute("src") !== imageSrc) {
-      previewImg.style.opacity = "0.35";
-      previewImg.setAttribute("src", imageSrc);
-      previewImg.setAttribute("alt", caption);
-      window.requestAnimationFrame(() => {
-        previewImg.style.opacity = "1";
-      });
-    }
-    if (previewCaption && caption) {
-      previewCaption.textContent = caption;
-    }
   };
 
   serviceItems.forEach((item) => {
@@ -248,7 +232,7 @@ if (form && formNote) {
    GSAP Motion System (Responsive + Prefers Reduced Motion)
    ========================================================================== */
 
-const markMediaRevealed = (selector = ".essence-card, .process-media figure, .about-visual") => {
+const markMediaRevealed = (selector = ".essence-card") => {
   document.querySelectorAll(selector).forEach((figure) => {
     figure.classList.add("is-revealed");
   });
@@ -298,7 +282,6 @@ if (!window.gsap || !window.ScrollTrigger) {
             ".hero-card",
             ".hero-foot",
             ".contact-portal__dot",
-            ".timeline__fill",
           ],
           { clearProps: "all" },
         );
@@ -603,7 +586,7 @@ if (!window.gsap || !window.ScrollTrigger) {
 
       /* Shared section heads & standalone reveals */
       gsap.utils
-        .toArray(".section-head, .statement-lead, .about-copy .reveal, .contact-info .reveal")
+        .toArray(".section-head, .statement-lead, .contact-info .reveal")
         .forEach((element) => {
           gsap.from(element, {
             y: desktop ? 52 : 30,
@@ -614,8 +597,8 @@ if (!window.gsap || !window.ScrollTrigger) {
           });
         });
 
-      /* 03 — Essência + 08 — Process media + 09 — About visual clip/scale reveals */
-      gsap.utils.toArray(".essence-grid, .process-media, .about-visual").forEach((group) => {
+      /* 03 — Essência media clip/scale reveals */
+      gsap.utils.toArray(".essence-grid").forEach((group) => {
         const figures = group.matches("figure") ? [group] : Array.from(group.querySelectorAll("figure"));
         const images = figures.map((fig) => fig.querySelector(".media-frame img")).filter(Boolean);
 
@@ -642,7 +625,7 @@ if (!window.gsap || !window.ScrollTrigger) {
         }
       });
 
-      /* 06 — Manifesto Visual Band Parallax */
+      /* 07 — Manifesto Visual Band Parallax */
       gsap.fromTo(
         ".manifesto-band__bg",
         { scale: 1.18, yPercent: -5 },
@@ -675,9 +658,9 @@ if (!window.gsap || !window.ScrollTrigger) {
         },
       );
 
-      /* 07 — Segments, 08 — Process Steps, 10 — Differentials, 12 — FAQ staggered groups */
+      /* 06 — Segments & 09 — FAQ staggered groups */
       gsap.utils
-        .toArray(".segments-grid, .timeline__steps, .diff-grid, .faq-list")
+        .toArray(".segments-grid, .faq-list")
         .forEach((group) => {
           gsap.from(group.children, {
             y: desktop ? 36 : 22,
@@ -689,23 +672,7 @@ if (!window.gsap || !window.ScrollTrigger) {
           });
         });
 
-      /* 08 — Timeline progress rail fill */
-      gsap.fromTo(
-        ".timeline__fill",
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".timeline",
-            start: "top 80%",
-            end: "bottom 55%",
-            scrub: 0.6,
-          },
-        },
-      );
-
-      /* 11 — Contato Expanding #C6FF00 Green Dot Portal */
+      /* 08 — Contato Expanding Cobalt Dot Portal */
       gsap.fromTo(
         ".contact-portal__dot",
         { scale: 0.03 },
