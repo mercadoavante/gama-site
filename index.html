@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0B0B">
+  <title>GAMA | Produção de Conteúdo, Storymaker e Publicidade</title>
+  <meta name="description" content="Produção de vídeos, reels, stories, cobertura de eventos e publicidade para empresas em Santa Catarina. Coloque sua marca em evidência com a Gama.">
+  <meta name="keywords" content="storymaker, produção de conteúdo, produção audiovisual, cobertura de eventos, reels profissionais, vídeos publicitários, publicidade para empresas, criação de conteúdo em Santa Catarina">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="GAMA | Produção de Conteúdo, Storymaker e Publicidade">
+  <meta property="og:description" content="Produção de conteúdo, publicidade e cobertura de eventos para empresas que querem ser vistas, lembradas e desejadas.">
+  <meta property="og:image" content="assets/08-iphone-dji-vertical.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GAMA | Produção de Conteúdo, Storymaker e Publicidade">
+  <meta name="twitter:description" content="Produção de vídeos, reels, stories, cobertura de eventos e publicidade para empresas.">
+  <meta name="twitter:image" content="assets/08-iphone-dji-vertical.webp">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="motion-intro" aria-hidden="true">
+    <div class="motion-intro__panel motion-intro__panel--left"></div>
+    <div class="motion-intro__panel motion-intro__panel--right"></div>
+    <div class="motion-intro__mark">
+      <img
+        src="assets/logo-gama-branca.png"
+        alt=""
+        width="1169"
+        height="340"
+        class="motion-intro__logo"
+      >
+    </div>
+    <div class="motion-intro__timecode">REC&nbsp;&nbsp;00:00:01</div>
+  </div>
+
+  <div class="film-grain" aria-hidden="true"></div>
+  <div id="progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="nav wrap">
+      <a class="brand" href="#inicio" aria-label="gama. Produção &amp; Publicidade — início">
+        <img
+          src="assets/logo-gama-preta.png"
+          alt="gama. Produção &amp; Publicidade"
+          width="1169"
+          height="340"
+          class="brand-logo"
+        >
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-cta" href="#contato">Vamos conversar ↗</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Abrir menu de navegação"
+        >
+          <span class="nav-toggle__label">Menu</span>
+          <span class="nav-toggle__bars" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Menu móvel" hidden>
+      <div class="wrap mobile-menu__inner">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#contato">Contato</a>
+        <a class="mobile-menu__cta" href="#contato">Vamos conversar ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <!-- 01 — Abertura / Hero -->
+    <section id="inicio" class="hero wrap">
+      <div class="eyebrow">
+        <span class="dot-label">Produção &amp; Publicidade</span>
+        <span class="eyebrow-pillars">Criatividade / Conteúdo / Movimento</span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 aria-label="a gente cria. a gente conecta. sua marca acontece.">
+            <span class="hero-line"><span>a gente cria<span class="lime-dot">.</span></span></span>
+            <span class="hero-line"><span>a gente conecta<span class="lime-dot">.</span></span></span>
+            <span class="hero-line"><span><span class="hero-highlight">sua marca acontece<span class="lime-dot">.</span></span></span></span>
+          </h1>
+
+          <p class="lead">
+            Produção de conteúdo, publicidade e cobertura de eventos para empresas que querem ser vistas, lembradas e desejadas.
+          </p>
+
+          <div class="actions">
+            <a class="button" href="#portfolio">Conheça nosso trabalho ↗</a>
+            <a class="button-outline" href="#contato">Quero destacar minha marca</a>
+          </div>
+        </div>
+
+        <div class="hero-stage" aria-label="Ambientação de produção audiovisual mobile">
+          <div class="hero-arc" aria-hidden="true"></div>
+          <figure class="hero-card hero-card--main">
+            <img
+              src="assets/08-iphone-dji-vertical.webp"
+              alt="iPhone montado em gimbal DJI na vertical com iluminação de estúdio"
+              width="1672"
+              height="941"
+              fetchpriority="high"
+              decoding="async"
+            >
+            <figcaption>captação vertical</figcaption>
+          </figure>
+          <figure class="hero-card hero-card--float-a">
+            <img
+              src="assets/11-gimbal-microfones-dji.webp"
+              alt="Gimbal estabilizador e microfones sem fio DJI preparados para gravação"
+              width="1672"
+              height="941"
+              decoding="async"
+            >
+          </figure>
+          <figure class="hero-card hero-card--float-b">
+            <img
+              src="assets/09-kit-apple-dji-rode.webp"
+              alt="Kit de produção audiovisual com iPhone, gimbal DJI e microfones RØDE"
+              width="1672"
+              height="941"
+              decoding="async"
+            >
+          </figure>
+        </div>
+      </div>
+
+      <div class="hero-foot">
+        <p class="reference">Imagens ilustrativas de ambientação audiovisual — portfólio real em curadoria</p>
+        <div class="scroll-cue" aria-hidden="true">Role para explorar ↓</div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-label="Pilares da Gama">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>Criatividade</span><span class="marquee__dot" aria-hidden="true"></span>
+          <span>Conteúdo</span><span class="marquee__dot" aria-hidden="true"></span>
+          <span>Movimento</span><span class="marquee__dot" aria-hidden="true"></span>
+          <span>Storymaker</span><span class="marquee__dot" aria-hidden="true"></span>
+          <span>Reels &amp; Stories</span><span class="marquee__dot" aria-hidden="true"></span>
+          <span>Publicidade</span><span class="marquee__dot" aria-hidden="true"></span>
+          <span>Eventos</span><span class="marquee__dot" aria-hidden="true"></span>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span>Criatividade</span><span class="marquee__dot"></span>
+          <span>Conteúdo</span><span class="marquee__dot"></span>
+          <span>Movimento</span><span class="marquee__dot"></span>
+          <span>Storymaker</span><span class="marquee__dot"></span>
+          <span>Reels &amp; Stories</span><span class="marquee__dot"></span>
+          <span>Publicidade</span><span class="marquee__dot"></span>
+          <span>Eventos</span><span class="marquee__dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 — Apresentação -->
+    <section class="section dark statement">
+      <div class="wrap statement__inner">
+        <p class="kicker">02 — Apresentação</p>
+        <h2 class="statement-display">
+          <span class="statement-line">não basta existir<span class="lime-dot">.</span></span>
+          <span class="statement-line statement-line--lime">é preciso ser visto<span class="white-dot">.</span></span>
+        </h2>
+        <p class="statement-lead reveal">
+          Criamos conteúdo que aproxima pessoas, valoriza negócios e transforma a presença das marcas.
+        </p>
+      </div>
+    </section>
+
+    <!-- 03 — Nossa Essência -->
+    <section class="section essence wrap">
+      <p class="kicker">03 — Nossa essência</p>
+      <div class="section-head reveal">
+        <h2>ideias fora do papel.<br>marcas em <em>movimento</em><span class="lime-dot">.</span></h2>
+        <p>
+          Da primeira ideia ao último frame, criamos conteúdo para mostrar o que torna sua empresa única. Unimos criatividade, produção audiovisual e publicidade para transformar produtos, serviços e momentos em histórias que merecem ser vistas.
+        </p>
+      </div>
+
+      <div class="essence-grid">
+        <figure class="essence-card reveal">
+          <div class="media-frame">
+            <img
+              src="assets/06-iphone-reels-cafe.webp"
+              alt="Captação vertical de reels em ambiente gastronômico"
+              width="1672"
+              height="941"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <figcaption><span>01</span><strong>criatividade em ação.</strong></figcaption>
+        </figure>
+
+        <figure class="essence-card reveal">
+          <div class="media-frame">
+            <img
+              src="assets/09-kit-apple-dji-rode.webp"
+              alt="Equipamentos de captação e áudio preparados para gravação"
+              width="1672"
+              height="941"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <figcaption><span>02</span><strong>cada detalhe importa.</strong></figcaption>
+        </figure>
+
+        <figure class="essence-card reveal">
+          <div class="media-frame">
+            <img
+              src="assets/07-bastidores-publicidade-gastronomia.webp"
+              alt="Bastidores de produção publicitária em restaurante"
+              width="1672"
+              height="941"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <figcaption><span>03</span><strong>perto do seu negócio.</strong></figcaption>
+        </figure>
+
+        <figure class="essence-card reveal">
+          <div class="media-frame">
+            <img
+              src="assets/15-gravacao-apresentador.webp"
+              alt="Gravação de conteúdo para marca pessoal com iluminação de set"
+              width="1672"
+              height="941"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <figcaption><span>04</span><strong>momentos que ficam.</strong></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 04 — Portfólio -->
+    <section id="portfolio" class="section dark portfolio">
+      <div class="wrap">
+        <p class="kicker">04 — Portfólio</p>
+        <div class="section-head reveal">
+          <h2>menos palavras.<br>mais movimento<span class="lime-dot">.</span></h2>
+          <p>
+            Conheça nosso olhar criativo em diferentes projetos. Publicamos aqui apenas vídeos reais autorizados — sem projetos fictícios ou banco genérico.
+          </p>
+        </div>
+
+        <div class="portfolio-filters" role="tablist" aria-label="Filtrar projetos por categoria">
+          <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-filter="todos">Todos</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="eventos">Eventos</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="reels">Reels</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="publicidade">Publicidade</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="storymaker">Storymaker</button>
+        </div>
+
+        <div class="portfolio-rail" aria-label="Vitrine de formatos de portfólio">
+          <article class="reel-card" data-category="storymaker">
+            <div class="reel-card__top">
+              <span class="reel-tag">Storymaker</span>
+              <span class="reel-ratio">9:16</span>
+            </div>
+            <div class="reel-card__body">
+              <div class="reel-dot" aria-hidden="true"></div>
+              <h3>cobertura em tempo real.</h3>
+              <p>Espaço reservado para reels reais de eventos, inaugurações e ações comerciais.</p>
+            </div>
+            <div class="reel-card__foot">Acervo real em curadoria</div>
+          </article>
+
+          <article class="reel-card" data-category="reels">
+            <div class="reel-card__top">
+              <span class="reel-tag">Reels</span>
+              <span class="reel-ratio">9:16</span>
+            </div>
+            <div class="reel-card__body">
+              <div class="reel-dot" aria-hidden="true"></div>
+              <h3>conteúdo vertical de marca.</h3>
+              <p>Espaço reservado para vídeos verticais autorizados pensados para retenção nas redes.</p>
+            </div>
+            <div class="reel-card__foot">Acervo real em curadoria</div>
+          </article>
+
+          <article class="reel-card" data-category="eventos">
+            <div class="reel-card__top">
+              <span class="reel-tag">Eventos</span>
+              <span class="reel-ratio">9:16</span>
+            </div>
+            <div class="reel-card__body">
+              <div class="reel-dot" aria-hidden="true"></div>
+              <h3>aftermovie &amp; bastidores.</h3>
+              <p>Espaço reservado para registros reais de experiências, público e atmosfera de eventos.</p>
+            </div>
+            <div class="reel-card__foot">Acervo real em curadoria</div>
+          </article>
+
+          <article class="reel-card" data-category="publicidade">
+            <div class="reel-card__top">
+              <span class="reel-tag">Publicidade</span>
+              <span class="reel-ratio">9:16</span>
+            </div>
+            <div class="reel-card__body">
+              <div class="reel-dot" aria-hidden="true"></div>
+              <h3>campanhas e lançamentos.</h3>
+              <p>Espaço reservado para vídeos promocionais reais de produtos, serviços e lojas.</p>
+            </div>
+            <div class="reel-card__foot">Acervo real em curadoria</div>
+          </article>
+        </div>
+
+        <div class="portfolio-cta-bar">
+          <p>Quer assistir a produções recentes compatíveis com o seu segmento?</p>
+          <a class="button" href="#contato">Conheça nossos projetos ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 — Serviços -->
+    <section id="servicos" class="section services wrap">
+      <p class="kicker">05 — O que fazemos</p>
+      <div class="section-head reveal">
+        <h2>o que a gente faz<span class="lime-dot">.</span></h2>
+        <p>Produção audiovisual pensada para redes sociais, campanhas e eventos — do roteiro à entrega pronta para publicar.</p>
+      </div>
+
+      <div class="services-layout">
+        <div class="services-list" role="region" aria-label="Lista de serviços">
+          <article class="service-item is-open" data-image="assets/06-iphone-reels-cafe.webp" data-caption="Storymaker — cobertura dinâmica em tempo real">
+            <button type="button" class="service-trigger" aria-expanded="true">
+              <span class="service-num">01</span>
+              <span class="service-title">storymaker.</span>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </button>
+            <div class="service-panel">
+              <p>Seu momento acontecendo. Seu público acompanhando. Criamos stories e conteúdos dinâmicos durante eventos, inaugurações e ações comerciais, conforme o formato contratado.</p>
+            </div>
+          </article>
+
+          <article class="service-item" data-image="assets/08-iphone-dji-vertical.webp" data-caption="Reels &amp; Stories — vídeos verticais com linguagem nativa">
+            <button type="button" class="service-trigger" aria-expanded="false">
+              <span class="service-num">02</span>
+              <span class="service-title">reels &amp; stories.</span>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </button>
+            <div class="service-panel" hidden>
+              <p>Conteúdo feito para chamar atenção. Produzimos vídeos verticais que traduzem a identidade da sua marca e se adaptam à linguagem das redes sociais.</p>
+            </div>
+          </article>
+
+          <article class="service-item" data-image="assets/11-gimbal-microfones-dji.webp" data-caption="Cobertura de eventos — momentos, experiências e bastidores">
+            <button type="button" class="service-trigger" aria-expanded="false">
+              <span class="service-num">03</span>
+              <span class="service-title">cobertura de eventos.</span>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </button>
+            <div class="service-panel" hidden>
+              <p>O evento termina. A história continua. Registramos momentos, experiências e bastidores para que seu evento continue sendo lembrado.</p>
+            </div>
+          </article>
+
+          <article class="service-item" data-image="assets/07-bastidores-publicidade-gastronomia.webp" data-caption="Publicidade — vídeos promocionais para produtos, serviços e lojas">
+            <button type="button" class="service-trigger" aria-expanded="false">
+              <span class="service-num">04</span>
+              <span class="service-title">publicidade.</span>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </button>
+            <div class="service-panel" hidden>
+              <p>Mostre o valor do que você vende. Criamos vídeos promocionais para produtos, serviços, lojas e campanhas comerciais.</p>
+            </div>
+          </article>
+
+          <article class="service-item" data-image="assets/14-flatlay-verde-gama.webp" data-caption="Lançamentos — grandes apresentações para novidades">
+            <button type="button" class="service-trigger" aria-expanded="false">
+              <span class="service-num">05</span>
+              <span class="service-title">lançamentos.</span>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </button>
+            <div class="service-panel" hidden>
+              <p>Grandes novidades merecem grandes apresentações. Criamos conteúdo para lançar produtos, coleções, serviços e inaugurações.</p>
+            </div>
+          </article>
+
+          <article class="service-item" data-image="assets/15-gravacao-apresentador.webp" data-caption="Conteúdo para empresas — comunicação visual relevante e constante">
+            <button type="button" class="service-trigger" aria-expanded="false">
+              <span class="service-num">06</span>
+              <span class="service-title">conteúdo para empresas.</span>
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </button>
+            <div class="service-panel" hidden>
+              <p>Sua marca presente, relevante e profissional. Criamos materiais personalizados para fortalecer a comunicação visual do seu negócio.</p>
+            </div>
+          </article>
+        </div>
+
+        <aside class="service-preview" aria-label="Prévia ilustrativa do serviço selecionado">
+          <div class="service-preview__frame">
+            <img
+              id="service-preview-img"
+              src="assets/06-iphone-reels-cafe.webp"
+              alt="Storymaker — cobertura dinâmica em tempo real"
+              width="1672"
+              height="941"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <p id="service-preview-caption" class="service-preview__caption">Storymaker — cobertura dinâmica em tempo real</p>
+          <a class="button" href="#contato">Encontre a solução para sua empresa ↗</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 06 — Manifesto / Intervalo Visual -->
+    <section class="manifesto-band" style="--image:url('assets/14-flatlay-verde-gama.webp')">
+      <div class="manifesto-band__bg" aria-hidden="true"></div>
+      <div class="manifesto-band__copy wrap reveal">
+        <span class="manifesto-band__tag">06 — Manifesto</span>
+        <h2>criamos para conectar.<br>produzimos para <em>destacar</em><span class="lime-dot">.</span></h2>
+        <p>Cada imagem tem uma intenção. Cada movimento conta uma história. Cada conteúdo é uma oportunidade de aproximar sua marca das pessoas certas.</p>
+      </div>
+    </section>
+
+    <!-- 07 — Para quem produzimos -->
+    <section class="section dark audiences-section">
+      <div class="wrap">
+        <p class="kicker">07 — Para quem produzimos</p>
+        <div class="section-head reveal">
+          <h2>diferentes negócios.<br>infinitas possibilidades<span class="lime-dot">.</span></h2>
+          <p>Toda empresa tem algo que merece ser mostrado. Desenvolvemos conteúdos de acordo com a identidade e os objetivos de cada negócio.</p>
+        </div>
+
+        <ul class="segments-grid">
+          <li class="reveal"><span>01</span><strong>Lojas e comércio local</strong></li>
+          <li class="reveal"><span>02</span><strong>Restaurantes e cafeterias</strong></li>
+          <li class="reveal"><span>03</span><strong>Clínicas e profissionais</strong></li>
+          <li class="reveal"><span>04</span><strong>Empresas e marcas</strong></li>
+          <li class="reveal"><span>05</span><strong>Eventos e experiências</strong></li>
+          <li class="reveal"><span>06</span><strong>Moda, beleza e lifestyle</strong></li>
+          <li class="reveal"><span>07</span><strong>Empreendedores e marcas pessoais</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 08 — Processo -->
+    <section class="section process wrap">
+      <p class="kicker">08 — Da ideia à tela</p>
+      <div class="section-head reveal">
+        <h2>criatividade com propósito<span class="lime-dot">.</span></h2>
+        <p>Cinco etapas claras para sair da primeira conversa com conteúdo pronto para colocar sua marca em movimento.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline__rail" aria-hidden="true">
+          <div class="timeline__fill"></div>
+        </div>
+        <ol class="timeline__steps">
+          <li class="reveal">
+            <span>01</span>
+            <h3>Entendemos</h3>
+            <p>Conhecemos sua empresa, seu público e o que você deseja comunicar.</p>
+          </li>
+          <li class="reveal">
+            <span>02</span>
+            <h3>Criamos</h3>
+            <p>Definimos a proposta criativa, o formato e a direção visual do conteúdo.</p>
+          </li>
+          <li class="reveal">
+            <span>03</span>
+            <h3>Produzimos</h3>
+            <p>Captamos imagens com atenção ao movimento, à luz, ao áudio e aos detalhes.</p>
+          </li>
+          <li class="reveal">
+            <span>04</span>
+            <h3>Transformamos</h3>
+            <p>Editamos e finalizamos o material para os formatos definidos.</p>
+          </li>
+          <li class="reveal">
+            <span>05</span>
+            <h3>Entregamos</h3>
+            <p>Você recebe materiais prontos para comunicar sua marca, conforme o escopo contratado.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="process-media">
+        <figure class="reveal">
+          <div class="media-frame">
+            <img
+              src="assets/10-workspace-mobile.webp"
+              alt="Ambiente de produção mobile preparado para captação"
+              width="1672"
+              height="941"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <figcaption>Produção e direção de cena</figcaption>
+        </figure>
+        <figure class="reveal">
+          <div class="media-frame">
+            <img
+              src="assets/13-edicao-de-video.webp"
+              alt="Ilha de edição e finalização de vídeo"
+              width="1672"
+              height="941"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <figcaption>Edição, cor e finalização para cada formato</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 09 — Quem somos -->
+    <section id="sobre" class="section dark about">
+      <div class="wrap">
+        <p class="kicker">09 — Prazer, somos a Gama.</p>
+        <div class="about-grid">
+          <div class="about-copy">
+            <h2 class="reveal">dois olhares.<br>infinitas possibilidades<span class="lime-dot">.</span></h2>
+            <p class="about-founders reveal">Gabriel Marques &amp; Angela Antunes<span class="lime-dot">.</span></p>
+            <p class="about-sub reveal">Duas perspectivas criativas, uma mesma vontade: fazer sua marca acontecer.</p>
+            <p class="about-text reveal">
+              A Gama nasceu da união entre dois criadores que acreditam que toda marca tem uma história que merece ser contada. Trabalhamos de forma próxima e personalizada para transformar ideias, experiências e negócios em conteúdo audiovisual.
+            </p>
+            <div class="founder-badges reveal">
+              <div class="founder-badge">
+                <span class="founder-monogram" aria-hidden="true">GM</span>
+                <div>
+                  <strong>Gabriel Marques</strong>
+                  <small>Co-fundador · Criação &amp; Produção</small>
+                </div>
+              </div>
+              <div class="founder-badge">
+                <span class="founder-monogram" aria-hidden="true">AA</span>
+                <div>
+                  <strong>Angela Antunes</strong>
+                  <small>Co-fundadora · Direção &amp; Conteúdo</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <figure class="about-visual reveal">
+            <div class="media-frame">
+              <img
+                src="assets/16-producao-e-pos-producao.webp"
+                alt="Mesa de produção audiovisual e pós-produção com câmera, iluminação e ilha de edição"
+                width="1672"
+                height="941"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <figcaption>Bastidores ilustrativos de produção — retratos oficiais dos fundadores em breve.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 — Diferenciais -->
+    <section class="section differentials wrap">
+      <p class="kicker">10 — Diferenciais</p>
+      <div class="section-head reveal">
+        <h2>muito além de<br>apertar REC<span class="lime-dot">.</span></h2>
+        <p>Cada etapa é conduzida de perto por quem cria, grava e finaliza — sem camadas extras entre a ideia e o resultado.</p>
+      </div>
+
+      <div class="diff-grid">
+        <article class="diff-card reveal">
+          <span>01</span>
+          <h3>Criatividade personalizada</h3>
+          <p>Cada projeto respeita a identidade e os objetivos da marca.</p>
+        </article>
+        <article class="diff-card reveal">
+          <span>02</span>
+          <h3>Pensado para o digital</h3>
+          <p>Conteúdos adaptados à linguagem e aos formatos das redes sociais.</p>
+        </article>
+        <article class="diff-card reveal">
+          <span>03</span>
+          <h3>Agilidade na produção</h3>
+          <p>Uma abordagem dinâmica para acompanhar o ritmo das redes.</p>
+        </article>
+        <article class="diff-card reveal">
+          <span>04</span>
+          <h3>Atenção aos detalhes</h3>
+          <p>Imagem, áudio, iluminação, edição e narrativa trabalhando juntos.</p>
+        </article>
+        <article class="diff-card reveal">
+          <span>05</span>
+          <h3>Proximidade</h3>
+          <p>Contato direto com quem cria e executa o projeto.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 11 — Contato (Ponto verde expansível) -->
+    <section id="contato" class="section contact-portal">
+      <div class="contact-portal__dot" aria-hidden="true"></div>
+      <div class="wrap contact">
+        <div class="contact-info">
+          <p class="kicker kicker--on-lime">11 — Contato</p>
+          <h2 class="reveal">e aí, vamos criar<br>algo incrível?</h2>
+          <p class="contact-lead reveal">Sua empresa tem muito para mostrar. A gente sabe como.</p>
+          <p class="contact-copy reveal">
+            Quer divulgar sua empresa, lançar um produto, registrar um evento ou fortalecer sua presença nas redes sociais? Vamos criar algo juntos.
+          </p>
+          <div class="contact-quick-actions reveal">
+            <a id="whatsapp-direct" class="button-dark" href="#briefing">Solicitar orçamento pelo WhatsApp ↗</a>
+          </div>
+        </div>
+
+        <form id="briefing" class="contact-form" data-whatsapp="" data-email="">
+          <label>
+            Seu nome
+            <input name="name" type="text" autocomplete="name" placeholder="Nome e sobrenome" required>
+          </label>
+          <label>
+            WhatsApp ou e-mail
+            <input name="contact" type="text" placeholder="(48) 99999-9999 ou seu@email.com" required>
+          </label>
+          <fieldset>
+            <legend>O que você procura</legend>
+            <div class="radio-group">
+              <label><input type="radio" name="service" value="Storymaker" required> Storymaker</label>
+              <label><input type="radio" name="service" value="Reels & Stories"> Reels &amp; Stories</label>
+              <label><input type="radio" name="service" value="Cobertura de eventos"> Cobertura de eventos</label>
+              <label><input type="radio" name="service" value="Publicidade"> Publicidade</label>
+              <label><input type="radio" name="service" value="Lançamentos"> Lançamentos</label>
+              <label><input type="radio" name="service" value="Conteúdo para empresas"> Conteúdo para empresas</label>
+            </div>
+          </fieldset>
+          <label>
+            Conte sobre sua empresa ou evento
+            <textarea name="message" placeholder="Objetivo, data prevista, cidade, quantidade de conteúdos…" required></textarea>
+          </label>
+          <button type="submit" class="button-dark button-dark--submit">Bora conversar ↗</button>
+          <div class="form-feedback">
+            <p id="form-note" role="status" aria-live="polite"></p>
+            <button type="button" id="copy-briefing" class="copy-briefing" hidden>Copiar briefing pronto</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 12 — FAQ -->
+    <section id="faq" class="section faq wrap">
+      <p class="kicker">12 — Perguntas frequentes</p>
+      <div class="section-head reveal">
+        <h2>dúvidas comuns<span class="lime-dot">.</span></h2>
+        <p>Respostas diretas sobre formatos, prazos, entregas e orçamento.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item reveal" open>
+          <summary>Vocês produzem conteúdo para qualquer tipo de empresa?</summary>
+          <p>Atendemos diferentes segmentos, com propostas personalizadas conforme os objetivos de cada negócio.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Vocês fazem cobertura em tempo real?</summary>
+          <p>Oferecemos storymaker e cobertura de eventos, com formatos e condições definidos de acordo com o projeto.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Posso contratar apenas um vídeo?</summary>
+          <p>Podemos desenvolver projetos individuais ou propostas para demandas recorrentes. Consulte as condições.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Os vídeos são entregues prontos para postar?</summary>
+          <p>Os materiais são finalizados nos formatos definidos para as plataformas de publicação.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Quanto custa contratar a Gama?</summary>
+          <p>O orçamento depende do tipo de produção, duração, deslocamento e quantidade de materiais.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Como solicitar orçamento?</summary>
+          <p>Entre em contato pelo WhatsApp e conte um pouco sobre sua empresa ou evento.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer dark">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img
+            src="assets/logo-gama-branca.png"
+            alt="gama. Produção &amp; Publicidade"
+            width="1169"
+            height="340"
+            loading="lazy"
+            decoding="async"
+            class="footer-logo"
+          >
+          <p class="footer-tagline">Conteúdo que coloca sua marca em evidência.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Links do rodapé">
+          <a href="#inicio">Início</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#portfolio">Portfólio</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </div>
+
+      <div class="footer-services">
+        Storymaker · Reels · Eventos · Publicidade · Produção de conteúdo
+      </div>
+
+      <div class="footline">
+        <span>GAMA — Todos os direitos reservados.</span>
+        <div class="footer-channels">
+          <a href="#contato">Instagram</a>
+          <a href="#contato">WhatsApp</a>
+          <a href="#contato">E-mail</a>
+        </div>
+        <a href="#inicio">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
