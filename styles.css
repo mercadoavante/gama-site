@@ -937,6 +937,13 @@ figure:hover .media-frame::after {
   pointer-events: none;
 }
 
+.cinema-shot--soft-blur video {
+  inset: -10px;
+  width: calc(100% + 20px);
+  height: calc(100% + 20px);
+  filter: blur(3.5px) saturate(0.92) contrast(1.04) brightness(0.88);
+}
+
 .cinema-shot--phone .cinema-shot__backdrop {
   z-index: 0;
   object-position: center;
