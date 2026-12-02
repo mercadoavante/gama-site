@@ -293,7 +293,6 @@ if (!window.gsap || !window.ScrollTrigger) {
       if (intro?.isConnected) {
         document.documentElement.classList.add("is-intro");
         gsap.set(".site-header", { y: -24, autoAlpha: 0 });
-        gsap.set(".eyebrow", { y: 14, autoAlpha: 0 });
         gsap.set(".hero-line > span", { yPercent: 112 });
         gsap.set(".hero h1 .glyph:not(.glyph--space)", {
           yPercent: (index) => (index % 3 === 0 ? 24 : -18),
@@ -333,7 +332,6 @@ if (!window.gsap || !window.ScrollTrigger) {
             stagger: 0.05,
           })
           .to(".site-header", { y: 0, autoAlpha: 1, duration: 0.5, ease: "power3.out" }, "-=0.38")
-          .to(".eyebrow", { y: 0, autoAlpha: 1, duration: 0.4, ease: "power3.out" }, "<0.06")
           .to(
             ".hero-line > span",
             { yPercent: 0, duration: 0.88, stagger: 0.09, ease: "power4.out" },
@@ -366,6 +364,17 @@ if (!window.gsap || !window.ScrollTrigger) {
               ease: "power4.inOut",
             },
             "-=0.45",
+          )
+          .from(
+            ".hero-arc",
+            {
+              scale: 0.68,
+              rotation: -16,
+              autoAlpha: 0,
+              duration: 1.05,
+              ease: "elastic.out(1, 0.62)",
+            },
+            "-=0.72",
           )
           .to(".hero-foot", { autoAlpha: 1, duration: 0.35, ease: "power2.out" }, "-=0.3");
       }

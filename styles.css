@@ -424,7 +424,7 @@ summary:focus-visible {
 .hero-masthead {
   display: block;
   width: min(720px, 57vw);
-  margin-bottom: clamp(18px, 2.6vh, 34px);
+  margin-bottom: clamp(38px, 6vh, 76px);
 }
 
 .hero-masthead img {
@@ -495,19 +495,8 @@ summary:focus-visible {
 
 .hero-highlight {
   display: inline-block;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  margin-block: 0.05em;
-  padding: 0.04em 0.22em 0.1em;
-  border-radius: 0.08em;
-  background: linear-gradient(135deg, var(--accent-ink), var(--accent), var(--accent-hover));
-  color: #ffffff;
-  transform: skewX(-7deg);
-  box-shadow: 0 12px 28px rgba(84, 16, 32, 0.2);
-}
-
-.hero-highlight > * {
-  transform: skewX(7deg);
+  color: var(--accent);
+  white-space: nowrap;
 }
 
 /* Kinetic typography: each glyph behaves like a frame in motion. */
@@ -537,12 +526,11 @@ summary:focus-visible {
 
 .hero-highlight .glyph {
   text-shadow: none;
-  color: #ffffff;
+  color: var(--accent);
 }
 
 .hero-highlight .lime-dot {
-  background: #ffffff;
-  box-shadow: none;
+  background: var(--accent);
 }
 
 .lead {
@@ -569,32 +557,34 @@ summary:focus-visible {
 
 .hero-arc {
   position: absolute;
-  top: 1%;
-  left: 11%;
-  width: 58%;
-  height: 15%;
-  border-radius: 60px 10px 22px 60px;
-  background: linear-gradient(135deg, #541020 0%, #8e1738 52%, #d74666 100%);
-  clip-path: polygon(13% 0, 100% 0, 84% 100%, 0 100%);
-  transform: rotate(-2deg);
-  box-shadow: 0 14px 34px rgba(84, 16, 32, 0.25);
+  inset: 2% 1% 1% 1%;
+  padding: clamp(18px, 2.2vw, 32px);
+  border-radius: 43% 22% 40% 18% / 23% 44% 21% 39%;
+  background: conic-gradient(
+    from 24deg,
+    #d74666 0 12%,
+    #8e1738 22%,
+    transparent 22% 34%,
+    #541020 34% 58%,
+    #a52b4b 68%,
+    transparent 68% 80%,
+    #d97891 80% 88%,
+    #7a1832 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transform: rotate(-3deg);
+  filter: drop-shadow(0 18px 22px rgba(84, 16, 32, 0.2));
+  transform-origin: 50% 50%;
   pointer-events: none;
   z-index: 0;
 }
 
 .hero-stage::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 1%;
-  width: 58%;
-  height: 17%;
-  border-radius: 18px 70px 70px 16px;
-  background: linear-gradient(135deg, #d74666 0%, #8e1738 48%, #541020 100%);
-  clip-path: polygon(16% 0, 100% 0, 86% 100%, 0 100%);
-  transform: rotate(-2deg);
-  box-shadow: 0 18px 38px rgba(84, 16, 32, 0.24);
-  z-index: 0;
+  display: none;
 }
 
 .hero-card {
@@ -609,9 +599,9 @@ summary:focus-visible {
 }
 
 .hero-card--main {
-  inset: 15% 4% 13% 8%;
+  inset: 10% 5% 10% 6%;
   aspect-ratio: auto;
-  clip-path: polygon(14% 0, 100% 0, 88% 100%, 0 100%);
+  border-radius: 56px 28px 62px 32px;
 }
 
 .hero-card--main img {
@@ -621,7 +611,7 @@ summary:focus-visible {
 
 .hero-card--main figcaption {
   position: absolute;
-  left: 14%;
+  left: 22px;
   bottom: 18px;
   padding: 6px 12px;
   border-radius: 999px;
@@ -2322,7 +2312,7 @@ html.is-intro body {
 
 @media (max-width: 520px) {
   .hero h1 {
-    font-size: clamp(35px, 10.3vw, 50px);
+    font-size: clamp(32px, 9.2vw, 47px);
   }
 
   .hero .lead {
