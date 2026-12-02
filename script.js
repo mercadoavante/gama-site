@@ -755,19 +755,17 @@ if (!window.gsap || !window.ScrollTrigger) {
         },
       );
 
-      /* 06 — Segments & 09 — FAQ staggered groups */
-      gsap.utils
-        .toArray(".segments-grid, .faq-list")
-        .forEach((group) => {
-          gsap.from(group.children, {
-            y: desktop ? 36 : 22,
-            autoAlpha: 0,
-            stagger: 0.07,
-            duration: 0.68,
-            ease: "power3.out",
-            scrollTrigger: { trigger: group, start: "top 84%", once: true },
-          });
+      /* 06 — Segmentos: entrada curta e progressiva. */
+      gsap.utils.toArray(".segments-grid").forEach((group) => {
+        gsap.from(group.children, {
+          y: desktop ? 36 : 22,
+          autoAlpha: 0,
+          stagger: 0.07,
+          duration: 0.68,
+          ease: "power3.out",
+          scrollTrigger: { trigger: group, start: "top 84%", once: true },
         });
+      });
 
       /* 08 — Contato Expanding Cobalt Dot Portal */
       gsap.fromTo(

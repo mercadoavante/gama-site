@@ -1955,67 +1955,6 @@ figure:hover .media-frame::after {
 }
 
 /* ==========================================================================
-   12 — FAQ
-   ========================================================================== */
-
-.faq-list {
-  border-top: 1px solid var(--rule);
-  max-width: 920px;
-}
-
-.faq-item {
-  border-bottom: 1px solid var(--rule);
-}
-
-.faq-item summary {
-  list-style: none;
-  padding: 24px 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(20px, 2vw, 26px);
-  letter-spacing: -0.02em;
-  cursor: pointer;
-}
-
-.faq-item summary::-webkit-details-marker {
-  display: none;
-}
-
-.faq-item summary::after {
-  content: "+";
-  display: inline-grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid var(--rule);
-  font-family: var(--font-body);
-  font-size: 18px;
-  font-weight: 500;
-  flex-shrink: 0;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.faq-item[open] summary::after {
-  content: "−";
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
-}
-
-.faq-item p {
-  padding: 0 40px 24px 0;
-  font-size: 16px;
-  line-height: 1.62;
-  color: var(--muted);
-  max-width: 700px;
-}
-
-/* ==========================================================================
    Footer
    ========================================================================== */
 
