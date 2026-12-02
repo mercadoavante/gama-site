@@ -2224,7 +2224,50 @@ html.is-intro body {
 
   .hero-masthead {
     width: min(100%, 560px);
-    margin-bottom: 18px;
+    margin-bottom: 28px;
+  }
+
+  .hero-grid,
+  .hero-copy,
+  .hero-stage {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .hero-grid {
+    gap: 34px;
+  }
+
+  .hero h1 {
+    font-size: clamp(31px, 8.4vw, 46px);
+    line-height: 0.98;
+    letter-spacing: -0.07em;
+    margin-bottom: 22px;
+  }
+
+  .hero-highlight {
+    white-space: normal;
+  }
+
+  .hero .lead {
+    max-width: none;
+    margin-bottom: 24px;
+    font-size: clamp(16px, 4.4vw, 19px);
+    line-height: 1.45;
+  }
+
+  .hero .actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .hero .button,
+  .hero .button-outline {
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 16px;
+    text-align: center;
   }
 
   .eyebrow {
@@ -2254,8 +2297,19 @@ html.is-intro body {
   }
 
   .hero-stage {
-    min-height: min(102vw, 480px);
+    min-height: min(108vw, 480px);
     padding: 0;
+  }
+
+  .hero-arc {
+    inset: 3% 2% 2%;
+    padding: clamp(14px, 5vw, 24px);
+    border-radius: 38% 22% 36% 18% / 20% 40% 19% 36%;
+  }
+
+  .hero-card--main {
+    inset: 9% 2% 9% 3%;
+    border-radius: 34px 20px 40px 24px;
   }
 
   .hero-card--float-b {
@@ -2312,30 +2366,20 @@ html.is-intro body {
 
 @media (max-width: 520px) {
   .hero h1 {
-    font-size: clamp(32px, 9.2vw, 47px);
+    font-size: clamp(28px, 8.2vw, 40px);
   }
 
   .hero .lead {
-    font-size: 17px;
+    font-size: 16px;
     margin-bottom: 24px;
   }
 
-  .hero .actions {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .hero .button,
-  .hero .button-outline {
-    width: 100%;
-  }
-
   .hero-stage {
-    min-height: 102vw;
+    min-height: 112vw;
   }
 
   .hero-card--main {
-    inset: 17% 1% 14% 3%;
+    inset: 10% 1% 10% 2%;
   }
 
   .hero-card--float-a,
