@@ -1,6 +1,6 @@
 /* ==========================================================================
-   gama. Produção & Publicidade — Design System (Teste Azul Cobalto Elétrico)
-   Paleta: #0A0B0F · #1B4DFF · #F6F6F2 · #858585
+   gama. Produção & Publicidade — Design System (Teste Bordô Cinematográfico)
+   Paleta: #0A0B0F · #7A1832 · #F6F6F2 · #858585
    Tipografia: Unbounded (títulos cinéticos) · Inter (corpo/UI)
    ========================================================================== */
 
@@ -11,11 +11,11 @@
   --dark: #0a0b0f;
   --dark-card: #13151c;
   --dark-ink: #f6f6f2;
-  --accent: #1b4dff;
-  --accent-hover: #3563ff;
-  --accent-on-dark: #78a0ff;
-  --accent-dot-dark: #3566ff;
-  --accent-ink: #1237c4;
+  --accent: #7a1832;
+  --accent-hover: #a52b4b;
+  --accent-on-dark: #d97891;
+  --accent-dot-dark: #a52b4b;
+  --accent-ink: #541020;
   --on-accent: #ffffff;
   --gray: #858585;
   --muted: #585852;
@@ -88,7 +88,7 @@ textarea:focus-visible,
 summary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  box-shadow: 0 0 0 4px rgba(27, 77, 255, 0.22);
+  box-shadow: 0 0 0 4px rgba(122, 24, 50, 0.22);
 }
 
 .dark a:focus-visible,
@@ -471,7 +471,7 @@ summary:focus-visible {
   display: inline;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-  background: linear-gradient(180deg, transparent 66%, rgba(27, 77, 255, 0.22) 66% 96%, transparent 96%);
+  background: linear-gradient(180deg, transparent 66%, rgba(122, 24, 50, 0.22) 66% 96%, transparent 96%);
   padding-inline: 0.05em;
 }
 
@@ -743,7 +743,7 @@ summary:focus-visible {
 
 .section h2 em {
   font-style: normal;
-  background: linear-gradient(180deg, transparent 66%, rgba(27, 77, 255, 0.22) 66% 96%, transparent 96%);
+  background: linear-gradient(180deg, transparent 66%, rgba(122, 24, 50, 0.22) 66% 96%, transparent 96%);
 }
 
 .dark h2 em,
@@ -1054,7 +1054,7 @@ figure:hover .media-frame::after {
   height: 10px;
   border-radius: 50%;
   background: var(--accent-dot-dark);
-  box-shadow: 0 0 0 0 rgba(53, 102, 255, 0.6);
+  box-shadow: 0 0 0 0 rgba(165, 43, 75, 0.6);
 }
 
 .cinema-shot.is-scrubbing .cinema-shot__status span,
@@ -1104,8 +1104,8 @@ figure:hover .media-frame::after {
 }
 
 @keyframes cinema-pulse {
-  70% { box-shadow: 0 0 0 10px rgba(53, 102, 255, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(53, 102, 255, 0); }
+  70% { box-shadow: 0 0 0 10px rgba(165, 43, 75, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(165, 43, 75, 0); }
 }
 
 /* ==========================================================================
@@ -1165,7 +1165,7 @@ figure:hover .media-frame::after {
   padding: 24px;
   border-radius: 20px;
   border: 1px solid var(--rule-dark);
-  background: radial-gradient(circle at 85% 15%, rgba(27, 77, 255, 0.16), transparent 46%), var(--dark-card);
+  background: radial-gradient(circle at 85% 15%, rgba(122, 24, 50, 0.18), transparent 46%), var(--dark-card);
   transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
@@ -1778,7 +1778,7 @@ figure:hover .media-frame::after {
 }
 
 /* ==========================================================================
-   11 — Contato (Portal Azul Cobalto #1B4DFF)
+   11 — Contato (Portal Bordô #7A1832)
    ========================================================================== */
 
 .contact-portal {
