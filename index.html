@@ -44,6 +44,15 @@
     <div class="motion-intro__timecode">REC&nbsp;&nbsp;00:00:01</div>
   </div>
 
+  <script>
+    // Safari/iOS can suspend GSAP during the opening frame. Never let the
+    // decorative intro block access to the actual page.
+    window.__gamaIntroFallback = window.setTimeout(function () {
+      document.documentElement.classList.remove("is-intro");
+      document.querySelector(".motion-intro")?.remove();
+    }, 2200);
+  </script>
+
   <div class="film-grain" aria-hidden="true"></div>
   <div id="progress" aria-hidden="true"></div>
 

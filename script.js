@@ -248,6 +248,7 @@ if (!window.gsap || !window.ScrollTrigger) {
   const mm = gsap.matchMedia();
 
   const releaseIntro = () => {
+    window.clearTimeout(window.__gamaIntroFallback);
     document.documentElement.classList.remove("is-intro");
     intro?.remove();
     ScrollTrigger.refresh();
