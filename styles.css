@@ -1062,6 +1062,36 @@ figure:hover .media-frame::after {
   animation: cinema-pulse 1.35s ease-out infinite;
 }
 
+.cinema-shot__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 4;
+  display: none;
+  width: 68px;
+  height: 68px;
+  padding: 0 0 0 4px;
+  place-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  border-radius: 50%;
+  color: #fff;
+  background: var(--accent-dot-dark);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+  font: inherit;
+  font-size: 24px;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.cinema-shot.needs-play .cinema-shot__play {
+  display: grid;
+}
+
+.cinema-shot__play:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
 .cinema-shot__progress {
   position: absolute;
   inset: auto 0 0;
