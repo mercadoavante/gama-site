@@ -494,6 +494,27 @@ if (!window.gsap || !window.ScrollTrigger) {
               }
             };
 
+            const unlockVideoOnFirstTouch = () => {
+              video.muted = true;
+              video.playsInline = true;
+              const unlockPromise = video.play();
+
+              if (unlockPromise && typeof unlockPromise.then === "function") {
+                unlockPromise
+                  .then(() => {
+                    if (isActive) playViewportVideo();
+                    else video.pause();
+                  })
+                  .catch(() => {});
+              }
+            };
+
+            document.addEventListener("touchstart", unlockVideoOnFirstTouch, {
+              once: true,
+              passive: true,
+              signal: controller.signal,
+            });
+
             playButton?.addEventListener(
               "click",
               (event) => {
