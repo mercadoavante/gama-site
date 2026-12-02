@@ -511,18 +511,23 @@ if (!window.gsap || !window.ScrollTrigger) {
               { signal: controller.signal },
             );
 
+            const activateViewportVideo = () => {
+              isActive = true;
+              if (video.readyState >= 2) {
+                playViewportVideo();
+              } else {
+                shot.classList.remove("needs-play");
+                setStatus("carregando");
+                video.load();
+              }
+            };
+
             ScrollTrigger.create({
               trigger: shot,
               start: "top 92%",
               end: "bottom 8%",
-              onEnter: () => {
-                isActive = true;
-                playViewportVideo();
-              },
-              onEnterBack: () => {
-                isActive = true;
-                playViewportVideo();
-              },
+              onEnter: activateViewportVideo,
+              onEnterBack: activateViewportVideo,
               onLeave: () => {
                 isActive = false;
                 pauseViewportVideo();
@@ -532,8 +537,6 @@ if (!window.gsap || !window.ScrollTrigger) {
                 pauseViewportVideo();
               },
             });
-
-            if (video.readyState < 2) video.load();
 
             videoCleanupFns.push(() => {
               isActive = false;
