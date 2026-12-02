@@ -69,13 +69,142 @@ kineticHeadings.forEach(splitHeadingIntoGlyphs);
    ========================================================================== */
 
 const scrollVideoShots = Array.from(document.querySelectorAll("[data-scroll-video]"));
+const prefersReducedVideoMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const viewportVideoStates = [];
+
+const setVideoStatus = (shot, label) => {
+  const status = shot.querySelector(".cinema-shot__status");
+  if (status?.lastChild) status.lastChild.nodeValue = ` ${label}`;
+};
+
+const videoObserver = "IntersectionObserver" in window
+  ? new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const state = viewportVideoStates.find((item) => item.shot === entry.target);
+          if (!state) return;
+          state.inView = entry.isIntersecting && entry.intersectionRatio >= 0.08;
+          if (state.inView) state.activate();
+          else state.deactivate();
+        });
+      },
+      { rootMargin: "12% 0px 12%", threshold: [0, 0.08, 0.25] },
+    )
+  : null;
 
 scrollVideoShots.forEach((shot) => {
   const video = shot.querySelector("video");
+  const playButton = shot.querySelector(".cinema-shot__play");
   if (!video) return;
+
   video.muted = true;
+  video.defaultMuted = true;
+  video.loop = true;
+  video.autoplay = true;
   video.playsInline = true;
-  video.pause();
+  video.setAttribute("muted", "");
+  video.setAttribute("autoplay", "");
+  video.setAttribute("loop", "");
+  video.setAttribute("playsinline", "");
+  video.setAttribute("webkit-playsinline", "");
+
+  const state = {
+    shot,
+    video,
+    inView: false,
+    unlocked: false,
+    progressRaf: 0,
+    updateProgress() {
+      state.progressRaf = 0;
+      if (!state.inView || video.paused) return;
+      if (Number.isFinite(video.duration) && video.duration > 0) {
+        shot.style.setProperty(
+          "--video-progress",
+          Math.max(0, Math.min(1, video.currentTime / video.duration)).toFixed(4),
+        );
+      }
+      state.progressRaf = window.requestAnimationFrame(state.updateProgress);
+    },
+    showFallback() {
+      shot.classList.add("needs-play");
+      shot.classList.remove("is-playing");
+      setVideoStatus(shot, "toque para reproduzir");
+    },
+    play(userInitiated = false) {
+      if (userInitiated) state.unlocked = true;
+      if (!state.inView && !userInitiated) return;
+      video.muted = true;
+      video.playsInline = true;
+      const promise = video.play();
+
+      if (!promise || typeof promise.then !== "function") {
+        shot.classList.add("is-playing");
+        shot.classList.remove("needs-play");
+        setVideoStatus(shot, "em movimento");
+        if (!state.progressRaf) state.progressRaf = requestAnimationFrame(state.updateProgress);
+        return;
+      }
+
+      promise
+        .then(() => {
+          shot.classList.add("is-playing");
+          shot.classList.remove("needs-play");
+          setVideoStatus(shot, "em movimento");
+          if (!state.progressRaf) state.progressRaf = requestAnimationFrame(state.updateProgress);
+        })
+        .catch(() => state.showFallback());
+    },
+    activate() {
+      if (prefersReducedVideoMotion.matches && !state.unlocked) {
+        state.showFallback();
+        return;
+      }
+      if (video.readyState < 2) {
+        setVideoStatus(shot, "carregando");
+        video.load();
+      }
+      state.play();
+    },
+    deactivate() {
+      video.pause();
+      shot.classList.remove("is-playing");
+      if (state.progressRaf) cancelAnimationFrame(state.progressRaf);
+      state.progressRaf = 0;
+    },
+  };
+
+  viewportVideoStates.push(state);
+  playButton?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    state.inView = true;
+    state.play(true);
+  });
+  video.addEventListener("canplay", () => {
+    if (state.inView && video.paused) state.activate();
+  });
+  video.addEventListener("playing", () => {
+    shot.classList.add("is-playing");
+    shot.classList.remove("needs-play");
+    setVideoStatus(shot, "em movimento");
+  });
+  video.addEventListener("error", () => state.showFallback());
+
+  if (videoObserver) videoObserver.observe(shot);
+  else {
+    state.inView = true;
+    state.activate();
+  }
+});
+
+const unlockVisibleVideos = () => {
+  viewportVideoStates.filter((state) => state.inView).forEach((state) => state.play(true));
+};
+
+document.addEventListener("touchstart", unlockVisibleVideos, { once: true, passive: true });
+document.addEventListener("pointerdown", unlockVisibleVideos, { once: true, passive: true });
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) viewportVideoStates.forEach((state) => state.deactivate());
+  else viewportVideoStates.filter((state) => state.inView).forEach((state) => state.activate());
 });
 
 /* ==========================================================================
@@ -262,15 +391,8 @@ if (!window.gsap || !window.ScrollTrigger) {
     (context) => {
       const { desktop, reduceMotion } = context.conditions;
       const controller = new AbortController();
-      const videoCleanupFns = [];
 
       if (reduceMotion) {
-        scrollVideoShots.forEach((shot) => {
-          const video = shot.querySelector("video");
-          shot.classList.remove("is-scrubbing", "is-playing", "needs-play");
-          shot.style.setProperty("--video-progress", "0");
-          video?.pause();
-        });
         gsap.set(
           [
             ".site-header",
@@ -438,145 +560,6 @@ if (!window.gsap || !window.ScrollTrigger) {
         const copy = shot.querySelector(".cinema-shot__copy");
 
         if (video) {
-          video.muted = true;
-          video.playsInline = true;
-          video.setAttribute("webkit-playsinline", "");
-          video.preload = "auto";
-
-            const playButton = shot.querySelector(".cinema-shot__play");
-            const status = shot.querySelector(".cinema-shot__status");
-            let isActive = false;
-            let progressRaf = 0;
-
-            video.loop = true;
-
-            const setStatus = (label) => {
-              if (status?.lastChild) status.lastChild.nodeValue = ` ${label}`;
-            };
-
-            const updateProgress = () => {
-              progressRaf = 0;
-              if (!isActive || video.paused) return;
-              if (Number.isFinite(video.duration) && video.duration > 0) {
-                shot.style.setProperty(
-                  "--video-progress",
-                  Math.max(0, Math.min(1, video.currentTime / video.duration)).toFixed(4),
-                );
-              }
-              progressRaf = window.requestAnimationFrame(updateProgress);
-            };
-
-            const showPlayFallback = () => {
-              shot.classList.add("needs-play");
-              shot.classList.remove("is-playing");
-              setStatus("toque para reproduzir");
-            };
-
-            const playViewportVideo = () => {
-              video.muted = true;
-              video.playsInline = true;
-              const playPromise = video.play();
-
-              if (!playPromise || typeof playPromise.then !== "function") {
-                shot.classList.add("is-playing");
-                shot.classList.remove("needs-play");
-                setStatus("em movimento");
-                if (!progressRaf) progressRaf = window.requestAnimationFrame(updateProgress);
-                return;
-              }
-
-              playPromise
-                .then(() => {
-                  shot.classList.add("is-playing");
-                  shot.classList.remove("needs-play");
-                  setStatus("em movimento");
-                  if (!progressRaf) progressRaf = window.requestAnimationFrame(updateProgress);
-                })
-                .catch(showPlayFallback);
-            };
-
-            const pauseViewportVideo = () => {
-              video.pause();
-              shot.classList.remove("is-playing");
-              if (progressRaf) {
-                window.cancelAnimationFrame(progressRaf);
-                progressRaf = 0;
-              }
-            };
-
-            const unlockVideoOnFirstTouch = () => {
-              video.muted = true;
-              video.playsInline = true;
-              const unlockPromise = video.play();
-
-              if (unlockPromise && typeof unlockPromise.then === "function") {
-                unlockPromise
-                  .then(() => {
-                    if (isActive) playViewportVideo();
-                    else video.pause();
-                  })
-                  .catch(() => {});
-              }
-            };
-
-            document.addEventListener("touchstart", unlockVideoOnFirstTouch, {
-              once: true,
-              passive: true,
-              signal: controller.signal,
-            });
-
-            playButton?.addEventListener(
-              "click",
-              (event) => {
-                event.stopPropagation();
-                playViewportVideo();
-              },
-              { signal: controller.signal },
-            );
-
-            video.addEventListener(
-              "canplay",
-              () => {
-                if (isActive && video.paused) playViewportVideo();
-              },
-              { signal: controller.signal },
-            );
-
-            const activateViewportVideo = () => {
-              isActive = true;
-              if (video.readyState >= 2) {
-                playViewportVideo();
-              } else {
-                shot.classList.remove("needs-play");
-                setStatus("carregando");
-                video.load();
-              }
-            };
-
-            ScrollTrigger.create({
-              trigger: shot,
-              start: "top 92%",
-              end: "bottom 8%",
-              onEnter: activateViewportVideo,
-              onEnterBack: activateViewportVideo,
-              onLeave: () => {
-                isActive = false;
-                pauseViewportVideo();
-              },
-              onLeaveBack: () => {
-                isActive = false;
-                pauseViewportVideo();
-              },
-            });
-
-            videoCleanupFns.push(() => {
-              isActive = false;
-              pauseViewportVideo();
-              video.loop = false;
-              shot.classList.remove("needs-play");
-              setStatus("em movimento");
-            });
-
           gsap.fromTo(
             video,
             { scale: 1.1 },
@@ -827,7 +810,6 @@ if (!window.gsap || !window.ScrollTrigger) {
 
       return () => {
         controller.abort();
-        videoCleanupFns.forEach((cleanup) => cleanup());
       };
     },
   );
